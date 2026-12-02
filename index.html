@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Tails – Adopt a dog in Belgrade</title>
+  <meta name="description"
+    content="Happy Tails is a small dog shelter in Belgrade. Meet our dogs, find your perfect match and send an adoption application online.">
+  <meta name="keywords" content="dog adoption, dog shelter, Belgrade, adopt a dog, rescue dogs, puppies">
+  <meta name="author" content="Mina Jevtić">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Happy Tails – Adopt a dog">
+  <meta property="og:description" content="Meet the dogs who are waiting for a home.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+   <header class="top">
+      <a href="#home" class="logo"><i class="fa-solid fa-paw"></i> Happy Tails</a>
+      <button id="burger" class="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <nav id="menu" class="menu">
+        <a href="#home">Home</a>
+        <a href="#dogs">Dogs</a>
+        <a href="#match">Match</a>
+        <a href="#care">Care</a>
+        <a href="#apply">Apply</a>
+        <a href="#faq">FAQ</a>
+        <a href="autor.html">Author</a>
+        <a href="happytails.zip" download class="zip">Download site</a>
+      </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="small-title">Dog shelter · Belgrade</p>
+        <h1>Every dog deserves a cozy home</h1>
+        <p>We are a small shelter with a big heart. Meet our dogs, find your perfect match and give someone a happy
+          tail.</p>
+        <a href="#dogs" class="btn">Meet the dogs</a>
+        <button type="button" id="dayBtn" class="btn btn-light"><i class="fa-solid fa-dice"></i> Dog of the day</button>
+      </div>
+      <div class="hero-pic">
+        <div class="hero-circle"></div>
+      </div>
+    </section>
+
+    <div class="day-box" id="dayBox"></div>
+
+    <div class="wave w-cream"></div>
+
+
+    <section class="section sage" id="dogs">
+      <h2>Meet our dogs</h2>
+      <p class="sub">Use the buttons and the search to find a dog you like. Click the heart to save a favourite.</p>
+
+      <div class="filters">
+        <input type="text" id="search" placeholder="Search name or breed">
+        <div class="pills" id="sizePills"></div>
+        <select id="sort">
+          <option value="">Sort by...</option>
+          <option value="young">Youngest first</option>
+          <option value="old">Oldest first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <label class="check"><input type="checkbox" id="onlyKids"> Good with kids</label>
+        <label class="check"><input type="checkbox" id="onlyFav"> Only favourites <i class="fa-solid fa-heart"></i>
+          <span id="favCount">0</span></label>
+      </div>
+
+      <p class="count" id="count"></p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <div class="wave w-sage"></div>
+
+
+    <section class="section" id="match">
+      <h2>Find your match</h2>
+      <p class="sub">Answer two quick questions and we will suggest dogs for you.</p>
+      <form class="match-box" id="matchForm">
+        <div>
+          <p class="q-title">1. What is your lifestyle?</p>
+          <label><input type="radio" name="life" value="Relaxed"> Calm and cozy</label>
+          <label><input type="radio" name="life" value="Active"> Active and outdoorsy</label>
+        </div>
+        <div>
+          <p class="q-title">2. How big is your home?</p>
+          <label><input type="radio" name="home" value="Small"> Small flat</label>
+          <label><input type="radio" name="home" value="Medium"> Medium flat</label>
+          <label><input type="radio" name="home" value="Large"> House with a yard</label>
+        </div>
+        <p class="error" id="matchErr"></p>
+        <button type="submit" class="btn">Show my matches</button>
+      </form>
+      <div class="cards" id="matchCards"></div>
+    </section>
+
+
+    <section class="section blush" id="care">
+      <h2>Happy dog checklist</h2>
+      <div class="tips" id="tips"></div>
+    </section>
+
+    <div class="wave w-blush"></div>
+
+
+    <section class="section" id="apply">
+      <h2>Adoption application</h2>
+      <p class="sub">Tell us a little about yourself. We will contact you soon.</p>
+      <form class="form" id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Full name</label><input type="text" id="name"
+              placeholder="John Smith"><span class="error" id="nameErr"></span></div>
+          <div class="field"><label for="email">Email</label><input type="text" id="email"
+              placeholder="john@gmail.com"><span class="error" id="emailErr"></span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="phone">Phone</label><input type="text" id="phone"
+              placeholder="064 123 4567"><span class="error" id="phoneErr"></span></div>
+          <div class="field"><label for="age">Age (18+)</label><input type="number" id="age"><span class="error"
+              id="ageErr"></span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="dog">Which dog?</label><select id="dog"></select><span class="error"
+              id="dogErr"></span></div>
+          <div class="field"><label for="visit">Visit date</label><input type="date" id="visit"><span class="error"
+              id="visitErr"></span></div>
+        </div>
+        <div class="field">
+          <p class="label">Where do you live?</p>
+          <label class="inline"><input type="radio" name="house" value="Flat"> Flat</label>
+          <label class="inline"><input type="radio" name="house" value="House"> House</label>
+          <label class="inline"><input type="radio" name="house" value="House with yard"> House with yard</label>
+          <span class="error" id="houseErr"></span>
+        </div>
+        <div class="field">
+          <p class="label">Other pets at home</p>
+          <label class="inline"><input type="checkbox" name="pets" value="Dog"> Dog</label>
+          <label class="inline"><input type="checkbox" name="pets" value="Cat"> Cat</label>
+          <label class="inline"><input type="checkbox" name="pets" value="Other"> Other</label>
+        </div>
+        <div class="field"><label for="why">Why do you want to adopt? (20–300 characters)</label><textarea id="why"
+            rows="4"></textarea><span class="error" id="whyErr"></span></div>
+        <div class="field"><label class="inline"><input type="checkbox" id="promise"> I promise to love my dog
+            forever</label><span class="error" id="promiseErr"></span></div>
+        <button type="submit" class="btn">Send application</button>
+        <div class="success" id="success"></div>
+      </form>
+    </section>
+
+
+    <section class="section sky" id="faq">
+      <h2>Questions &amp; answers</h2>
+      <div class="faq" id="faqList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><i class="fa-solid fa-paw"></i> Happy Tails · Dunavska 24, Zemun, Belgrade · 011 765 4321 · hello@happytails.rs
+    </p>
+    <p><a href="autor.html">Author</a> · <a href="dokumentacija.pdf" target="_blank">DOKUMENTACIJA</a> · <a
+        href="sitemap.xml" target="_blank">Sitemap</a></p>
+    <p class="copy">© 2026 Happy Tails · School project – Web Programming 1</p>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
