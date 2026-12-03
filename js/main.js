@@ -303,7 +303,7 @@ $("dog").innerHTML = options;
 $("visit").min = todayString();
 
 
-var nameRegex = /^[A-Z][a-z]+(?:[-\s][A-Z][a-z]+)+$/;
+var nameRegex = /^[A-ZČĆŠŽĐ][a-zčćšžđ]+(?:[-\s][A-ZČĆŠŽĐ][a-zčćšžđ]+)+$/;
 var emailRegex = /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 var phoneRegex = /^\+?\d[\d\s-]{7,14}\d$/;
 var whyRegex = /^[A-Za-z0-9\s.,!?()'"\-:;]{20,300}$/;
@@ -315,7 +315,7 @@ $("form").addEventListener("submit", function (e) {
 
   var name = $("name").value.trim();
   if (name === "") msg = "Please enter your full name.";
-  else if (!nameRegex.test(name)) msg = "Example: John Smith (capital letters).";
+  else if (!nameRegex.test(name)) msg = "Enter your first and last name using letters (e.g. Marko Aleksić).";
   else msg = "";
   if (!showError("name", "nameErr", msg)) ok = false;
 
@@ -333,12 +333,14 @@ $("form").addEventListener("submit", function (e) {
 
   var age = $("age").value;
   if (age === "") msg = "Please enter your age.";
+  else if (!Number.isInteger(Number(age))) msg = "Please enter your age as a whole number";
   else if (Number(age) < 18) msg = "You must be at least 18.";
   else if (Number(age) > 99) msg = "Please enter a real age.";
   else msg = "";
   if (!showError("age", "ageErr", msg)) ok = false;
-
-  if (!showError("dog", "dogErr", $("dog").value === "" ? "Please choose a dog." : "")) ok = false;
+  
+  var selectedDog = dogs.find(function(dog) {return dog.id === Number ($("dog").value); });
+  if (!showError("dog", "dogErr", selectedDog ? == : "Please choose a dog.")) ok = false;
 
   var visit = $("visit").value;
   if (visit === "") msg = "Please choose a date.";
