@@ -340,7 +340,7 @@ $("form").addEventListener("submit", function (e) {
   if (!showError("age", "ageErr", msg)) ok = false;
   
   var selectedDog = dogs.find(function(dog) {return dog.id === Number ($("dog").value); });
-  if (!showError("dog", "dogErr", selectedDog ? == : "Please choose a dog.")) ok = false;
+  if (!showError("dog", "dogErr", selectedDog ? "" : "Please choose a dog.")) ok = false;
 
   var visit = $("visit").value;
   if (visit === "") msg = "Please choose a date.";
